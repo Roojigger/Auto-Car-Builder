@@ -1,6 +1,9 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://bb6tc2qehq57b"]
 
+[ext_resource type="Texture2D" uid="uid://wufottv18o7b" path="res://3D/Untitled.jpg" id="1_qerpn"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7hqe"]
+albedo_texture = ExtResource("1_qerpn")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qerpn"]
 _surfaces = [{

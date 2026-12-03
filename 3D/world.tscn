@@ -33,7 +33,7 @@ size = Vector2(20, 20)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=709136603]
 environment = SubResource("Environment_f3sb7")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=188755650]
+[node name="MainCam" type="Camera3D" parent="." unique_id=188755650]
 transform = Transform3D(1, 0, 0, 0, 0.9569257, 0.2903328, 0, -0.2903328, 0.9569257, 0, 3.2406728, 6.1632786)
 script = ExtResource("1_h3xdr")
 vehicle_scene = ExtResource("1_8vy5w")
@@ -53,3 +53,7 @@ mesh = SubResource("PlaneMesh_xxb50")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=916609791]
 shape = SubResource("WorldBoundaryShape3D_mefj6")
 debug_fill = false
+
+[node name="Cameras" type="Node3D" parent="." unique_id=1152992070]
+
+[node name="Orbit" type="Node3D" parent="Cameras" unique_id=807492717]

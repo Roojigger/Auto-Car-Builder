@@ -4,7 +4,7 @@ var joint : HingeJoint3D
 
 func attach_joint(l_joint: HingeJoint3D) -> void:
 	joint = l_joint
-	print(joint)
+	#print("Hinge: ", joint)
 
 var target_angle: float = 0.0
 var max_angle: float    = 15
@@ -33,10 +33,10 @@ func _physics_process(_delta: float) -> void:
 	var velocity := -clampf(error * gain, -max_speed, max_speed)
 	joint.set_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY, velocity)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if is_key_down(event, instance.settings["Key/Left"]):
+func _process(delta: float) -> void:
+	if Input.is_key_pressed(instance.settings["Key/Left"]):
 		target_angle = max_angle
-	elif is_key_down(event, instance.settings["Key/Right"]):
+	elif Input.is_key_pressed( instance.settings["Key/Right"]):
 		target_angle = -max_angle
 	else:
 		target_angle = 0
