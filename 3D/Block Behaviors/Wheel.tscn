@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cn6xfrilgjywf"]
+
+[ext_resource type="Script" uid="uid://dsddvh2us7nw6" path="res://3D/BlockBehaviour.gd" id="1_bh8q0"]
+
+[node name="Wheel" type="Node3D" unique_id=2007298783]
+script = ExtResource("1_bh8q0")
+metadata/_custom_type_script = "uid://dsddvh2us7nw6"
