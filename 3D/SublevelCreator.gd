@@ -3,14 +3,22 @@ extends Node3D
 
 @export var bodies: Array[BodyData] = []
 @export var connections: Array[Connection] = []
+@export var camera: OrbitCamera
 
 func _ready() -> void:
+	
 	var nodes: Array[VoxelBody] = []
+	var heaviest: VoxelBody = null
 	for data in bodies:
 		var body := VoxelBody.new()
 		body.blocks = data.blocks
 		add_child(body)
 		nodes.append(body)
+		if heaviest == null or body.mass > heaviest.mass:
+			heaviest = body
+	
+	if camera and heaviest:
+		camera.set_target(heaviest)
 
 	for c in connections:
 		var joint := HingeJoint3D.new()

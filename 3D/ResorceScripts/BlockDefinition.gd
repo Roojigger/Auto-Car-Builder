@@ -6,4 +6,5 @@ class_name BlockDefinition
 @export var mass : float
 @export var collision_shape : Shape3D
 @export var collider_rotation : Vector3
+#@export var physics_material : PhysicsMaterial
 @export var behaviour_script : Script

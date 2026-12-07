@@ -1,37 +1,12 @@
 [gd_scene format=3 uid="uid://b21it1yier7w4"]
 
 [ext_resource type="PackedScene" uid="uid://cvdfyb3emeifg" path="res://3D/Vehicle.tscn" id="1_8vy5w"]
-[ext_resource type="Script" uid="uid://cvotse8gxni2h" path="res://3D/camera.gd" id="1_h3xdr"]
-[ext_resource type="Texture2D" uid="uid://b2qgcldbipvse" path="res://Parts/Sprites/Wheel 3x1 Right.png" id="3_oy330"]
-
-[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_h3xdr"]
-rayleigh_coefficient = 0.0
-mie_coefficient = 0.561
-mie_eccentricity = 0.99
-sun_disk_scale = 37.6
-ground_color = Color(1, 0, 0, 1)
-energy_multiplier = 0.9
-
-[sub_resource type="Sky" id="Sky_mefj6"]
-sky_material = SubResource("PhysicalSkyMaterial_h3xdr")
-
-[sub_resource type="Environment" id="Environment_f3sb7"]
-background_mode = 2
-sky = SubResource("Sky_mefj6")
-fog_light_energy = 0.3
-fog_density = 0.0
-fog_sky_affect = 0.142
-fog_height = -8.05
-fog_height_density = 3.285
-volumetric_fog_enabled = true
-volumetric_fog_density = 0.1816
-volumetric_fog_albedo = Color(0.13319641, 0.13319641, 0.13319638, 1)
-volumetric_fog_length = 46.3
-volumetric_fog_sky_affect = 0.801
+[ext_resource type="Texture2D" uid="uid://wufottv18o7b" path="res://3D/Untitled.jpg" id="2_oy330"]
+[ext_resource type="Script" uid="uid://c57kvmb1vpqjo" path="res://3D/orbit_camera.gd" id="3_1s1bm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tbly"]
-albedo_color = Color(0.47365052, 0.49199033, 0.4736424, 1)
-albedo_texture = ExtResource("3_oy330")
+albedo_color = Color(0.23271158, 0.24007213, 0.23271102, 1)
+albedo_texture = ExtResource("2_oy330")
 metallic = 1.0
 metallic_specular = 0.0
 emission = Color(1, 1, 1, 1)
@@ -42,28 +17,27 @@ size = Vector2(20, 20)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_mefj6"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_oy330"]
+
 [node name="World" type="Node3D" unique_id=1531193337]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=709136603]
-environment = SubResource("Environment_f3sb7")
-
-[node name="MainCam" type="Camera3D" parent="." unique_id=188755650]
-transform = Transform3D(1, 0, 0, 0, 0.9569257, 0.2903328, 0, -0.2903328, 0.9569257, 0, 3.2406728, 6.1632786)
-script = ExtResource("1_h3xdr")
-vehicle_scene = ExtResource("1_8vy5w")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=181425017]
 transform = Transform3D(0.88189703, 0.3112034, -0.35413292, 0, 0.7511696, 0.6601096, 0.47144225, -0.5821487, 0.66245425, -1.2841262, 2.393632, 2.4021344)
 light_energy = 0.63
 
-[node name="Vehicle" parent="." unique_id=107314118 instance=ExtResource("1_8vy5w")]
+[node name="Vehicle" parent="." unique_id=107314118 node_paths=PackedStringArray("camera") instance=ExtResource("1_8vy5w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6461726, 0)
+camera = NodePath("../Cameras/Orbit")
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1348778600]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -1, 0)
 mesh = SubResource("PlaneMesh_xxb50")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1198759650]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=916609791]
 shape = SubResource("WorldBoundaryShape3D_mefj6")
@@ -72,3 +46,13 @@ debug_fill = false
 [node name="Cameras" type="Node3D" parent="." unique_id=1152992070]
 
 [node name="Orbit" type="Node3D" parent="Cameras" unique_id=807492717]
+script = ExtResource("3_1s1bm")
+min_distance = 5.0
+chase_turn_speed = 1.0
+vehicle_scene = ExtResource("1_8vy5w")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Cameras/Orbit" unique_id=544431222]
+shape = SubResource("SphereShape3D_oy330")
+
+[node name="Cam" type="Camera3D" parent="Cameras/Orbit/SpringArm3D" unique_id=188755650]
+transform = Transform3D(1, 0, 0, 0, 0.95692575, 0.29033282, 0, -0.29033282, 0.95692575, 0, 3.2406728, 6.1632786)

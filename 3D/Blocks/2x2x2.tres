@@ -10,6 +10,6 @@ size = Vector3(2, 2, 2)
 script = ExtResource("1_xccmf")
 mesh = ExtResource("1_650fk")
 footprint = Vector3i(2, 2, 2)
-mass = 32.0
+mass = 8.0
 collision_shape = SubResource("BoxShape3D_87b70")
 metadata/_custom_type_script = "uid://cmgldm7xxh4fy"

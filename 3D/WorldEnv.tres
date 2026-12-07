@@ -1,0 +1,26 @@
+[gd_resource type="Environment" format=3 uid="uid://uvnmp81oka66"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_h3xdr"]
+rayleigh_coefficient = 0.0
+mie_coefficient = 0.561
+mie_eccentricity = 0.99
+sun_disk_scale = 37.6
+ground_color = Color(1, 0, 0, 1)
+energy_multiplier = 0.9
+
+[sub_resource type="Sky" id="Sky_mefj6"]
+sky_material = SubResource("PhysicalSkyMaterial_h3xdr")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_mefj6")
+fog_light_energy = 0.3
+fog_density = 0.0
+fog_sky_affect = 0.142
+fog_height = -8.05
+fog_height_density = 3.285
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1816
+volumetric_fog_albedo = Color(0.13319641, 0.13319641, 0.13319638, 1)
+volumetric_fog_length = 46.3
+volumetric_fog_sky_affect = 0.801

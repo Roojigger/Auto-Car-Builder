@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://dcvmyinl3uxq6" path="res://3D/Block Behaviors/Wheel.gd" id="1_bldcu"]
 [ext_resource type="Script" uid="uid://cx6kvddsdmqo6" path="res://3D/ResorceScripts/WheelDefinition.gd" id="1_duyaj"]
 [ext_resource type="ArrayMesh" uid="uid://cpqix8k4ihj3r" path="res://3D/Block Models/Hub.tres" id="2_ak7nl"]
-[ext_resource type="ArrayMesh" uid="uid://bb6tc2qehq57b" path="res://3D/Block Models/Tire.tres" id="2_brn0d"]
+[ext_resource type="ArrayMesh" uid="uid://cdfmlo80n6k41" path="res://3D/Block Models/Tire.tres" id="2_brn0d"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bh8q0"]
 height = 1.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oy330"]
+friction = 10.0
+rough = true
+bounce = 0.2
+absorbent = true
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_duyaj"]
 height = 1.0
@@ -16,10 +22,10 @@ radius = 2.0
 script = ExtResource("1_duyaj")
 wheel_mesh = ExtResource("2_brn0d")
 wheel_collision_shape = SubResource("CylinderShape3D_duyaj")
-wheel_mass = 2.0
+tire_physics_material = SubResource("PhysicsMaterial_oy330")
 mesh = ExtResource("2_ak7nl")
 footprint = Vector3i(3, 3, 3)
-mass = 12.0
+mass = 1.0
 collision_shape = SubResource("CylinderShape3D_bh8q0")
 behaviour_script = ExtResource("1_bldcu")
 metadata/_custom_type_script = "uid://cx6kvddsdmqo6"

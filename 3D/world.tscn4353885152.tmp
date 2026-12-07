@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b21it1yier7w4"]
+
+[ext_resource type="PackedScene" uid="uid://cvdfyb3emeifg" path="res://3D/Vehicle.tscn" id="1_8vy5w"]
+[ext_resource type="Texture2D" uid="uid://wufottv18o7b" path="res://3D/Untitled.jpg" id="2_oy330"]
+[ext_resource type="Script" uid="uid://c57kvmb1vpqjo" path="res://3D/orbit_camera.gd" id="3_1s1bm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tbly"]
+albedo_color = Color(0.23271158, 0.24007213, 0.23271102, 1)
+albedo_texture = ExtResource("2_oy330")
+metallic = 1.0
+metallic_specular = 0.0
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xxb50"]
+material = SubResource("StandardMaterial3D_1tbly")
+size = Vector2(20, 20)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_mefj6"]
+
+[node name="World" type="Node3D" unique_id=1531193337]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=709136603]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=181425017]
+transform = Transform3D(0.88189703, 0.3112034, -0.35413292, 0, 0.7511696, 0.6601096, 0.47144225, -0.5821487, 0.66245425, -1.2841262, 2.393632, 2.4021344)
+light_energy = 0.63
+
+[node name="Vehicle" parent="." unique_id=107314118 node_paths=PackedStringArray("camera") instance=ExtResource("1_8vy5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6461726, 0)
+camera = NodePath("../Cameras/Orbit")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1348778600]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -1, 0)
+mesh = SubResource("PlaneMesh_xxb50")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1198759650]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=916609791]
+shape = SubResource("WorldBoundaryShape3D_mefj6")
+debug_fill = false
+
+[node name="Cameras" type="Node3D" parent="." unique_id=1152992070]
+
+[node name="Orbit" type="Node3D" parent="Cameras" unique_id=807492717]
+script = ExtResource("3_1s1bm")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Cameras/Orbit" unique_id=544431222]
+
+[node name="Cam" type="Camera3D" parent="Cameras/Orbit/SpringArm3D" unique_id=188755650]
+transform = Transform3D(1, 0, 0, 0, 0.95692575, 0.29033282, 0, -0.29033282, 0.95692575, 0, 3.2406728, 6.1632786)
